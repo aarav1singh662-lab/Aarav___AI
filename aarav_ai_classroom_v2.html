@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarav AI — Learn Smart</title>
+<style>
+:root{--bg:#0c1220;--panel:#151f32;--panel2:#1c2940;--line:#30415d;--text:#f4f7ff;--muted:#a9b7cc;--aqua:#61e4dc;--good:#82e5a3;--bad:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{height:66px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0e1728;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}.logo span{color:var(--aqua)}
+button{border:0;border-radius:10px;padding:12px 16px;min-height:44px;background:var(--aqua);color:#071b20;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font-size:15px;min-height:44px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+.layout{display:flex;min-height:calc(100vh - 66px)}nav{width:220px;padding:15px;border-right:1px solid var(--line);background:#0e1728}
+nav button{display:block;width:100%;text-align:left;margin:6px 0;background:transparent;color:var(--muted);border:1px solid transparent}
+nav button.active,nav button:hover{background:var(--panel2);color:var(--text);border-color:var(--line)}
+main{flex:1;min-width:0;padding:24px}.page{display:none}.page.active{display:block}h1{font-size:28px;margin:5px 0 12px}h2{margin:4px 0 12px}.muted{color:var(--muted)}
+.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hidden{display:none!important}.status{min-height:22px;color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}
+#chat{height:48vh;min-height:250px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.message{padding:12px 15px;border-radius:12px;max-width:90%;white-space:pre-wrap;line-height:1.5}.bot{background:var(--panel2);align-self:flex-start}.user{background:#dffefa;color:#10232a;align-self:flex-end}
+.chatline{display:flex;gap:8px;margin-top:12px}.chatline input{flex:1}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}.stat b{font-size:25px;display:block;margin-top:5px}
+.student{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border-radius:9px;padding:9px;margin:7px 0}.student select{width:130px}
+.lesson-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.teacherSide,.lessonSide{min-height:360px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel)}
+.teacherSide{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.orb{width:150px;height:150px;border-radius:50%;margin:18px auto;position:relative;background:radial-gradient(circle at 35% 30%,#e8ffff 0,#70f3e9 12%,#318cdb 42%,#4338a8 68%,#121b45 100%);box-shadow:0 0 25px #42d9e9,0 0 65px #426be6;animation:spin 9s linear infinite,floaty 4s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-13px;border:2px solid #65e9e4;border-radius:44% 56% 58% 42%;transform:rotate(35deg);opacity:.7}
+.orb:after{inset:-23px;border-color:#7da6ff;transform:rotate(-35deg);opacity:.45}
+.orb.thinking{box-shadow:0 0 35px #8a8cff,0 0 90px #5769ff;animation:spin 4s linear infinite,glow 1s ease-in-out infinite alternate}
+.orb.speaking{box-shadow:0 0 45px #63fff0,0 0 110px #4b7fff;animation:spin 3s linear infinite,glow .35s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes floaty{50%{translate:0 -13px}}@keyframes glow{to{filter:brightness(1.6);scale:1.06}}
+.lessonSide{display:flex;flex-direction:column;min-width:0}.lessonScroll{overflow:auto;max-height:360px;padding:8px;background:#f4f4ec;color:#1b2530;border-radius:10px;line-height:1.6}
+.lessonText{white-space:pre-wrap;font:16px/1.6 Georgia,serif;margin:0;padding:12px;border-radius:8px;background:#fff7d8;color:#202020;min-height:190px}
+.progress{height:8px;background:#2a3951;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--aqua);width:0}
+.quizOption{display:block;width:100%;text-align:left;margin:8px 0;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.tableWrap{overflow:auto}
+@media(max-width:760px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:7px;border-right:0;border-bottom:1px solid var(--line)}nav button{white-space:nowrap;width:auto;min-width:max-content}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-layout{grid-template-columns:1fr}.teacherSide,.lessonSide{min-height:260px}.lessonScroll{max-height:320px}main{padding:14px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">AARAV <span>AI.</span></div><div class="row" style="flex:0;gap:8px"><button class="secondary" onclick="showPage('chatPage')">AI Chat</button><button id="teacherTop" onclick="teacherLogin()">Teacher Login</button></div></header>
+<div class="layout">
+<nav id="nav">
+<button class="active" onclick="showPage('chatPage',this)">💬 AI Chat</button>
+<button onclick="showPage('aboutPage',this)">✨ About</button>
+<div id="teacherNav" class="hidden">
+<button onclick="showPage('teacherHome',this)">▦ Teacher Dashboard</button>
+<button onclick="showPage('attendancePage',this)">📋 Attendance</button>
+<button onclick="showPage('lessonPage',this)">📚 Lessons</button>
+<button onclick="showPage('testPage',this)">📝 Practice Tests</button>
+<button onclick="showPage('resultsPage',this)">📊 Results & Scores</button>
+<button onclick="teacherLogout()">🔒 Teacher Logout</button>
+</div></nav>
+<main>
+<section id="chatPage" class="page active"><h1>Aarav AI</h1><p class="muted">Your AI study and coding assistant.</p>
+<div class="panel"><div id="chat" aria-live="polite"><div class="message bot">Hello! I'm Aarav AI. 👋 Ask a question or get help with schoolwork.</div></div>
+<div class="chatline"><input id="prompt" aria-label="Message Aarav AI" placeholder="Message Aarav AI..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send ➤</button></div><p id="chatStatus" class="status"></p></div></section>
+<section id="aboutPage" class="page"><h1>Welcome to Aarav AI 🤖</h1><div class="tile"><h2>Learn Smart. Think Big. Build the Future.</h2><p class="muted">Aarav AI helps with school learning, explanations, practice questions and coding support.</p></div></section>
+<section id="teacherHome" class="page teacherPage"><h1>Teacher Dashboard</h1><p class="muted">Teacher-only classroom control centre.</p><div class="cards"><div class="stat">Class<b>7-C</b></div><div class="stat">Access<b>Teacher only</b></div><div class="stat">Learning<b>Micro-lessons</b></div></div><div class="panel"><h2>Classroom workflow</h2><p>1. Mark attendance → 2. Choose a student and lesson → 3. Teach one small part → 4. Ask four MCQs → 5. Start a practice test → 6. Review results.</p></div></section>
+<section id="attendancePage" class="page teacherPage"><h1>Attendance</h1><p class="muted">Only the teacher can view and update attendance.</p><div class="row"><div><label for="attendanceDate">Attendance date</label><input id="attendanceDate" type="date"></div><button onclick="loadAttendance()">Load date</button></div>
+<div class="cards"><div class="stat">Total students<b id="attTotal">0</b></div><div class="stat">Present<b id="attPresent">0</b></div><div class="stat">Absent<b id="attAbsent">0</b></div></div>
+<div class="panel"><div id="attendanceList"></div><button onclick="saveAttendance()">Save Attendance</button><p id="attendanceStatus" class="status"></p><p id="absentNames" class="muted"></p></div></section>
+<section id="lessonPage" class="page teacherPage"><h1>Lessons</h1><p class="muted">One small learning part, followed by exactly four MCQs.</p>
+<div class="panel" id="lessonSetup"><div class="row"><div><label for="lessonStudent">Student</label><select id="lessonStudent"></select></div><div><label for="subject">Subject</label><input id="subject" placeholder="e.g. Science"></div><div><label for="chapter">Chapter / Topic</label><input id="chapter" placeholder="e.g. Nutrition in Plants"></div></div><button onclick="startLesson()">Start Micro-Lesson</button><p id="lessonStatus" class="status"></p></div>
+<div id="teachingArea" class="hidden"><div class="row"><b id="lessonHeading">Lesson</b><button class="secondary" onclick="speakCurrent()">🔊 Speak</button><button class="secondary" onclick="stopSpeaking()">Stop voice</button></div><div class="progress"><span id="lessonProgress"></span></div>
+<div class="lesson-layout"><div class="teacherSide"><div id="aiOrb" class="orb"></div><h2>Aarav AI</h2><p id="orbStatus" class="muted">I'm ready to teach.</p></div><div class="lessonSide"><h2 id="partTitle">Learning Part</h2><div class="lessonScroll" id="lessonScroll"><pre id="lessonText" class="lessonText"></pre></div></div></div>
+<div class="panel"><h2 id="questionHeading">Question 1 of 4</h2><p id="lessonQuestion"></p><div id="lessonOptions"></div><p id="lessonFeedback" class="status"></p><button id="nextPartBtn" class="hidden" onclick="nextPart()">Continue to next part</button></div></div></section>
+<section id="testPage" class="page teacherPage"><h1>Practice Tests</h1><p class="muted">Test based on the lesson just completed.</p><div class="panel"><label for="testLength">Number of questions</label><select id="testLength"><option value="10">10 questions</option><option value="12">12 questions</option><option value="15">15 questions</option></select><button onclick="startPracticeTest()">Start Practice Test</button><p id="testStatus" class="status"></p></div>
+<div id="testArea" class="panel hidden"><div class="progress"><span id="testProgress"></span></div><h2 id="testQuestionHeading"></h2><p id="testQuestion"></p><div id="testOptions"></div><p id="testFeedback" class="status"></p></div><div id="testFinished" class="panel hidden"></div></section>
+<section id="resultsPage" class="page teacherPage"><h1>Student Results & Scores</h1><p class="muted">Private teacher-only records.</p><button onclick="loadResults()">Refresh results</button>
+<div class="panel"><h2>Practice test results</h2><div class="tableWrap"><table><thead><tr><th>Date</th><th>Roll</th><th>Student</th><th>Subject</th><th>Chapter</th><th>Score</th></tr></thead><tbody id="testResults"></tbody></table></div></div>
+<div class="panel"><h2>Micro-lesson scores</h2><div class="tableWrap"><table><thead><tr><th>Date</th><th>Roll</th><th>Student</th><th>Subject</th><th>Chapter</th><th>Score</th></tr></thead><tbody id="lessonResults"></tbody></table></div></div></section>
+</main></div>
+<script>
+const messages=[];let teacherSignedIn=false,currentPart=null,voiceEnabled=true;
+const $=id=>document.getElementById(id);
+function showPage(id,btn){
+ if(['teacherHome','attendancePage','lessonPage','testPage','resultsPage'].includes(id)&&!teacherSignedIn){teacherLogin();return;}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');
+ document.querySelectorAll('nav>button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+ if(id==='attendancePage')loadAttendance();if(id==='resultsPage')loadResults();
+}
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed');return d;}
+function addMessage(t,type){const d=document.createElement('div');d.className='message '+type;d.textContent=t;$('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight;}
+async function sendMessage(){const i=$('prompt'),t=i.value.trim();if(!t)return;i.value='';addMessage(t,'user');messages.push({role:'user',content:t});$('chatStatus').textContent='Aarav AI is thinking…';try{const d=await api('/api/chat',{method:'POST',body:JSON.stringify({messages})});addMessage(d.reply||'No reply received.','bot');messages.push({role:'assistant',content:d.reply||''});$('chatStatus').textContent='';}catch(e){$('chatStatus').textContent=e.message;}}
+async function teacherLogin(){const password=prompt('Enter the private Teacher password:');if(password===null)return;try{await api('/api/teacher/login',{method:'POST',body:JSON.stringify({password})});teacherSignedIn=true;$('teacherNav').classList.remove('hidden');$('teacherTop').textContent='Teacher: signed in';await loadStudents();showPage('teacherHome');}catch(e){alert(e.message);}}
+async function teacherLogout(){try{await api('/api/teacher/logout',{method:'POST',body:'{}'});}catch(e){}teacherSignedIn=false;$('teacherNav').classList.add('hidden');$('teacherTop').textContent='Teacher Login';document.querySelectorAll('.teacherPage').forEach(p=>p.classList.remove('active'));showPage('chatPage');}
+async function checkTeacher(){try{const d=await api('/api/teacher/status');if(d.teacher_verified){teacherSignedIn=true;$('teacherNav').classList.remove('hidden');$('teacherTop').textContent='Teacher: signed in';await loadStudents();}}catch(e){}}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadStudents(){const d=await api('/api/teacher/students');$('lessonStudent').innerHTML=d.students.map(s=>`<option value="${s.roll_no}">${s.roll_no} — ${escapeHtml(s.name)}</option>`).join('');$('attendanceList').innerHTML=d.students.map(s=>`<label class="student"><span>${s.roll_no}. ${escapeHtml(s.name)}</span><select data-roll="${s.roll_no}"><option value="present">Present</option><option value="absent">Absent</option></select></label>`).join('');}
+function chosenDate(){return $('attendanceDate').value||new Date().toISOString().slice(0,10);}
+async function loadAttendance(){if(!teacherSignedIn)return;$('attendanceDate').value=$('attendanceDate').value||new Date().toISOString().slice(0,10);try{const d=await api('/api/teacher/attendance?day='+encodeURIComponent(chosenDate()));$('attTotal').textContent=d.total;$('attPresent').textContent=d.present;$('attAbsent').textContent=d.absent;$('absentNames').textContent='Absent: '+(d.absent_names.join(', ')||'None');document.querySelectorAll('[data-roll]').forEach(x=>{const r=d.students.find(s=>s.roll_no===Number(x.dataset.roll));if(r&&r.status!=='not marked')x.value=r.status;});}catch(e){$('attendanceStatus').textContent=e.message;}}
+async function saveAttendance(){const rows=[...document.querySelectorAll('[data-roll]')].map(x=>({roll_no:Number(x.dataset.roll),status:x.value}));try{const d=await api('/api/teacher/attendance',{method:'POST',body:JSON.stringify({day:chosenDate(),attendance:rows})});$('attendanceStatus').textContent=`Saved! Present: ${d.present}, Absent: ${d.absent}, Total: ${d.total}.`;loadAttendance();}catch(e){$('attendanceStatus').textContent=e.message;}}
+async function startLesson(){$('lessonStatus').textContent='Aarav AI is preparing small learning parts…';$('aiOrb').className='orb thinking';$('orbStatus').textContent='Thinking…';try{const d=await api('/api/teacher/lesson/start',{method:'POST',body:JSON.stringify({roll_no:Number($('lessonStudent').value),subject:$('subject').value,chapter:$('chapter').value})});$('lessonSetup').classList.add('hidden');$('teachingArea').classList.remove('hidden');$('lessonHeading').textContent=d.subject+' — '+d.chapter+' · '+d.student.name;renderPart(d.part);speakCurrent();}catch(e){$('lessonStatus').textContent=e.message;$('aiOrb').className='orb';$('orbStatus').textContent='Ready';}}
+function renderPart(p){currentPart=p;$('partTitle').textContent=`Part ${p.part_number} of ${p.part_total}: ${p.title}`;$('lessonText').textContent=p.explanation;$('questionHeading').textContent=`Question ${p.question_number} of 4`;$('lessonQuestion').textContent=p.question;$('lessonOptions').innerHTML=p.options.map((o,i)=>`<button class="quizOption" onclick="answerLesson(${i})">${'ABCD'[i]}. ${escapeHtml(o)}</button>`).join('');$('lessonFeedback').textContent='Choose the best answer.';$('nextPartBtn').classList.add('hidden');$('lessonProgress').style.width=((p.part_number-1)/p.part_total*100)+'%';$('lessonScroll').scrollTop=0;}
+async function answerLesson(choice){document.querySelectorAll('#lessonOptions button').forEach(b=>b.disabled=true);try{const d=await api('/api/teacher/lesson/answer',{method:'POST',body:JSON.stringify({choice})});$('lessonFeedback').textContent=d.message;$('lessonFeedback').className='status '+(d.correct?'good':'bad');if(d.retry){document.querySelectorAll('#lessonOptions button').forEach(b=>b.disabled=false);return;}if(d.part_complete){$('lessonOptions').innerHTML='';$('nextPartBtn').classList.remove('hidden');$('lessonProgress').style.width=(currentPart.part_number/currentPart.part_total*100)+'%';}else{renderPart(d.part);}}catch(e){$('lessonFeedback').textContent=e.message;document.querySelectorAll('#lessonOptions button').forEach(b=>b.disabled=false);}}
+async function nextPart(){$('nextPartBtn').disabled=true;try{const d=await api('/api/teacher/lesson/next',{method:'POST',body:'{}'});if(d.done){$('teachingArea').classList.add('hidden');$('lessonSetup').classList.remove('hidden');$('lessonProgress').style.width='100%';$('lessonStatus').textContent=`Lesson complete! ${d.student.name}: ${d.score}/${d.total} correct.`;$('testStatus').textContent='A practice test is ready for this lesson.';showPage('testPage');}else{renderPart(d.part);speakCurrent();}}catch(e){$('lessonFeedback').textContent=e.message;}finally{$('nextPartBtn').disabled=false;}}
+function speakCurrent(){if(!voiceEnabled||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('partTitle').textContent+'. '+$('lessonText').textContent);u.lang='en-IN';u.onstart=()=>{$('aiOrb').className='orb speaking';$('orbStatus').textContent='Speaking…';};u.onend=()=>{$('aiOrb').className='orb';$('orbStatus').textContent='Ready for your answer.';};speechSynthesis.speak(u);}
+function stopSpeaking(){if('speechSynthesis'in window)speechSynthesis.cancel();$('aiOrb').className='orb';$('orbStatus').textContent='Voice stopped.';}
+async function startPracticeTest(){$('testStatus').textContent='Preparing your test…';$('testFinished').classList.add('hidden');try{const d=await api('/api/teacher/test/start',{method:'POST',body:JSON.stringify({count:Number($('testLength').value)})});$('testArea').classList.remove('hidden');renderTest(d.question);}catch(e){$('testStatus').textContent=e.message;}}
+function renderTest(q){$('testQuestionHeading').textContent=`Question ${q.number} of ${q.total}`;$('testQuestion').textContent=q.question;$('testOptions').innerHTML=q.options.map((o,i)=>`<button class="quizOption" onclick="answerTest(${i})">${'ABCD'[i]}. ${escapeHtml(o)}</button>`).join('');$('testProgress').style.width=((q.number-1)/q.total*100)+'%';$('testFeedback').textContent='Choose one answer.';}
+async function answerTest(choice){document.querySelectorAll('#testOptions button').forEach(b=>b.disabled=true);try{const d=await api('/api/teacher/test/answer',{method:'POST',body:JSON.stringify({choice})});$('testFeedback').textContent=d.message||'';$('testFeedback').className='status '+(d.correct?'good':'bad');if(d.done){$('testArea').classList.add('hidden');$('testFinished').classList.remove('hidden');$('testFinished').innerHTML=`<h2>Practice Test Complete 🎉</h2><p>${escapeHtml(d.result.student.name)} scored <b>${d.result.score}/${d.result.total}</b>.</p>`;$('testStatus').textContent='Test completed and saved.';loadResults();}else{renderTest(d.question);}}catch(e){$('testFeedback').textContent=e.message;document.querySelectorAll('#testOptions button').forEach(b=>b.disabled=false);}}
+async function loadResults(){if(!teacherSignedIn)return;try{const d=await api('/api/teacher/results');$('testResults').innerHTML=d.tests.map(r=>`<tr><td>${escapeHtml(r.created_at)}</td><td>${r.roll_no}</td><td>${escapeHtml(r.name||'Student')}</td><td>${escapeHtml(r.subject)}</td><td>${escapeHtml(r.chapter)}</td><td>${r.score}/${r.total}</td></tr>`).join('')||'<tr><td colspan="6">No test results yet.</td></tr>';$('lessonResults').innerHTML=d.lessons.map(r=>`<tr><td>${escapeHtml(r.day)}</td><td>${r.roll_no}</td><td>${escapeHtml(r.name||'Student')}</td><td>${escapeHtml(r.subject)}</td><td>${escapeHtml(r.chapter)}</td><td>${r.correct}/${r.total}</td></tr>`).join('')||'<tr><td colspan="6">No lesson scores yet.</td></tr>';}catch(e){console.error(e);}}
+$('attendanceDate').value=new Date().toISOString().slice(0,10);checkTeacher();
+</script></body></html>
